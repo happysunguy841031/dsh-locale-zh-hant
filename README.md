@@ -6,7 +6,8 @@ DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 
 - **機密性（Confidentiality）**：無 fetch／XHR／WebSocket、無遙測、不讀 API key；只讀取本機的 locale 字典與畫面文字。
 - **完整性（Integrity）**：不改檔案、程式碼或已儲存的訊息；轉換只作用於畫面。
-- **可用性（Availability）**：零依賴、無安裝腳本、不需網路；偏好只存 `localStorage`。
+- **可用性（Availability）**：零依賴、無安裝腳本、不需網路。
+- **儲存**：偏好只存 `localStorage`。
 - **驗證**：可用 `node scripts/smoke.mjs` 測試。
 
 ## 功能
