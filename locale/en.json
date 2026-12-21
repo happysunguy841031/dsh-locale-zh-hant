@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Traditional Chinese interface and replies",
+    "description": "Adds 繁體中文 to Settings → General → Language, renders the interface in Traditional Chinese, and tells the assistant to reply in Traditional Chinese (Taiwan). Uses DSH's locale API plus a display-only fallback for plugin text that bypasses dictionaries; code, input and stored content are never edited. Turn the plugin off to stop both the locale and reply guidance."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dsh-locale-zh-hant",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Traditional Chinese (Taiwan) locale and reply-language bundle for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "Kyle Lin (https://github.com/happysunguy841031)",
+  "homepage": "https://github.com/happysunguy841031/dsh-locale-zh-hant#readme",
+  "bugs": {
+    "url": "https://github.com/happysunguy841031/dsh-locale-zh-hant/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/happysunguy841031/dsh-locale-zh-hant.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "locale",
+    "traditional-chinese",
+    "zh-tw",
+    "i18n"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node scripts/smoke.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "src",
+    "scripts",
+    "assets",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
