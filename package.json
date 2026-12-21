@@ -1,6 +1,6 @@
 {
   "name": "dsh-locale-zh-hant",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Traditional Chinese (Taiwan) locale and reply-language bundle for DeepSeek Harness.",
   "license": "MIT",
