@@ -8,8 +8,8 @@ DeepSeek Harness 的繁體中文介面與回覆語言插件（測試於 DSH 0.3.
 
 ## 功能
 
-- Settings → General → Language 新增 **繁體中文（zh-Hant）**；轉換 DSH 與第三方插件字典，其餘畫面文字以 DOM 後備轉換。
-- 以 system prompt 指示回覆使用繁體中文。
+- **介面**：Settings → General → Language 新增 **繁體中文（zh-Hant）**；轉換 DSH 與第三方插件字典，涵蓋選單、設定、外掛文字與已顯示訊息，其餘畫面文字以 DOM 後備轉換。
+- **回覆**：以 system prompt 指示回覆與說明使用繁體中文。
 
 ## 限制
 
