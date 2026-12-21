@@ -1,6 +1,6 @@
 # dsh-locale-zh-hant
 
-DeepSeek Harness 的繁體中文介面與回覆語言插件（測試於 DSH 0.3.0-rc.3）。
+DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 
 ## 安全
 
