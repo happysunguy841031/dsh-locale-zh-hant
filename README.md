@@ -8,8 +8,12 @@ DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 
 ## 功能
 
-- **介面**：Settings → General → Language 新增 **繁體中文（zh-Hant）**；轉換 DSH 與第三方插件字典，涵蓋選單、設定、外掛文字與已顯示訊息，其餘畫面文字以 DOM 後備轉換。
+- **介面**：轉換 DSH 與第三方插件字典，涵蓋選單、設定、外掛文字與已顯示訊息，其餘畫面文字以 DOM 後備轉換。
 - **回覆**：以 system prompt 指示回覆與說明使用繁體中文。
+
+## 使用
+
+到 Settings → General → Language（設定 → 通用設定 → 語言）選擇 **繁體中文（zh-Hant）**。
 
 ## 限制
 
