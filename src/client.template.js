@@ -10,7 +10,9 @@ window.__ModuleLoader__.load({
   id: 'dsh-locale-zh-hant',
   factory() {
     const DATA = __S2T_DATA__
-    const LOCALE = 'zh-TW'
+    const LOCALE = 'zh-Hant'
+    // v0.1.0 and the old community pack used the region-qualified id below.
+    const LEGACY_LOCALE = 'zh-TW'
     const LOCALE_LABEL = '繁體中文'
     const STORAGE_KEY = 'dsh-locale-zh-hant.preference'
     const LEGACY_STORAGE_KEY = 'dsh-multi-lang-ui.preference'
@@ -101,7 +103,7 @@ window.__ModuleLoader__.load({
             if (previous !== undefined && previous.source === source) continue
             if (previous !== undefined) forgetDictionary(namespace)
 
-            // Respect a zh-TW dictionary supplied by another plugin.
+            // Respect a zh-Hant dictionary supplied by another plugin.
             if (byLocale.has(LOCALE) || byLocale.has(LOCALE.toLowerCase())) {
               dictionaries.set(namespace, { source, dispose: null })
               continue
@@ -298,10 +300,16 @@ window.__ModuleLoader__.load({
 
         function readSavedPreference() {
           try {
-            if (window.localStorage.getItem(STORAGE_KEY) === LOCALE) return true
+            const stored = window.localStorage.getItem(STORAGE_KEY)
+            if (stored === LOCALE) return true
+            if (stored !== null && stored.toLowerCase() === LEGACY_LOCALE.toLowerCase()) {
+              window.localStorage.setItem(STORAGE_KEY, LOCALE)
+              return true
+            }
             // Seamless migration from the community pack this bundle replaces.
             // Its only stored value was the locale id.
-            if (window.localStorage.getItem(LEGACY_STORAGE_KEY) === LOCALE) {
+            const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY)
+            if (legacy === LOCALE || (legacy !== null && legacy.toLowerCase() === LEGACY_LOCALE.toLowerCase())) {
               window.localStorage.setItem(STORAGE_KEY, LOCALE)
               window.localStorage.removeItem(LEGACY_STORAGE_KEY)
               return true

@@ -48,7 +48,7 @@ const locale = {
   dicts: dictionaries,
   getLocale() { return { active: activeLocale, locales: [] } },
   setLocale(id) {
-    if (id !== 'zh-TW' && id !== 'zh') throw new Error('unknown locale')
+    if (id !== 'zh-Hant' && id !== 'zh') throw new Error('unknown locale')
     activeLocale = id
     for (const fn of [...subscribers]) fn()
   },
@@ -83,29 +83,29 @@ plugin.apply({
   },
 })
 
-assert.deepEqual(addedLanguages.get('zh-TW'), {
-  id: 'zh-TW',
+assert.deepEqual(addedLanguages.get('zh-Hant'), {
+  id: 'zh-Hant',
   label: '繁體中文',
   fallback: 'zh',
 })
-assert.equal(registered.get('sample').get('zh-TW').settings, '設定')
-assert.equal(registered.get('sample').get('zh-TW').session, '對話')
-assert.equal(registered.get('sample').get('zh-TW').permissions, '權限')
-assert.equal(registered.get('sample').get('zh-TW').plugin, '外掛')
-assert.equal(registered.get('sample').get('zh-TW').terminal, '終端機')
-assert.equal(registered.get('sample').get('zh-TW').saved, '儲存設定')
-assert.equal(registered.get('sample').get('zh-TW').untouched, 'DeepSeek Harness')
+assert.equal(registered.get('sample').get('zh-Hant').settings, '設定')
+assert.equal(registered.get('sample').get('zh-Hant').session, '對話')
+assert.equal(registered.get('sample').get('zh-Hant').permissions, '權限')
+assert.equal(registered.get('sample').get('zh-Hant').plugin, '外掛')
+assert.equal(registered.get('sample').get('zh-Hant').terminal, '終端機')
+assert.equal(registered.get('sample').get('zh-Hant').saved, '儲存設定')
+assert.equal(registered.get('sample').get('zh-Hant').untouched, 'DeepSeek Harness')
 assert.equal(sourceDictionary.settings, '设置', 'source dictionary must stay untouched')
 
 // A namespace added later is picked up through the locale notification.
 dictionaries.set('later', new Map([['zh', { menu: '菜单' }]]))
 for (const fn of [...subscribers]) fn()
-assert.equal(registered.get('later').get('zh-TW').menu, '選單')
+assert.equal(registered.get('later').get('zh-Hant').menu, '選單')
 
 // A namespace replaced by its owner is converted again.
 dictionaries.set('later', new Map([['zh', { menu: '菜单', added: '创建' }]]))
 for (const fn of [...subscribers]) fn()
-assert.equal(registered.get('later').get('zh-TW').added, '建立')
+assert.equal(registered.get('later').get('zh-Hant').added, '建立')
 
 // Disposal must remove our language, dictionaries and subscriptions.
 for (const dispose of effects) dispose()
@@ -127,11 +127,27 @@ plugin.apply({
     if (typeof dispose === 'function') effects2.push(dispose)
   },
 })
-assert.equal(activeLocale, 'zh-TW')
-assert.equal(storage.get('dsh-locale-zh-hant.preference'), 'zh-TW')
+assert.equal(activeLocale, 'zh-Hant')
+assert.equal(storage.get('dsh-locale-zh-hant.preference'), 'zh-Hant')
 assert.equal(storage.has('dsh-multi-lang-ui.preference'), false)
-assert.equal(registered.get('sample').get('zh-TW').settings, '設定')
+assert.equal(registered.get('sample').get('zh-Hant').settings, '設定')
 for (const dispose of effects2) dispose()
+
+// v0.1.0 used zh-TW under our own storage key. Apply v0.1.1 over that state.
+storage.set('dsh-locale-zh-hant.preference', 'zh-TW')
+activeLocale = 'zh'
+const effects3 = []
+plugin.apply({
+  locale,
+  effect(run) {
+    const dispose = run()
+    if (typeof dispose === 'function') effects3.push(dispose)
+  },
+})
+assert.equal(activeLocale, 'zh-Hant')
+assert.equal(storage.get('dsh-locale-zh-hant.preference'), 'zh-Hant')
+assert.equal(registered.get('sample').get('zh-Hant').settings, '設定')
+for (const dispose of effects3) dispose()
 delete globalThis.document
 
 // ---- Host half ----------------------------------------------------------

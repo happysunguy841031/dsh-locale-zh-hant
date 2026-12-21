@@ -4,9 +4,9 @@
 
 ## 功能
 
-- 在「設定 → 通用設定 → 語言」新增 **繁體中文**（`zh-TW`）。選取後呼叫 DSH 的 `locale.setLocale()`，並把選擇記在瀏覽器 `localStorage` 的 `dsh-locale-zh-hant.preference`，重新載入時自動重新套用。也會接手舊 `dsh-multi-lang-ui` 留下的 `zh-TW` 選擇。
+- 在「設定 → 通用設定 → 語言」新增 **繁體中文**（`zh-Hant`）。選取後呼叫 DSH 的 `locale.setLocale()`，並把選擇記在瀏覽器 `localStorage` 的 `dsh-locale-zh-hant.preference`，重新載入時自動重新套用。舊版 `v0.1.0` 或舊 `dsh-multi-lang-ui` 留下的 `zh-TW` 偏好會自動遷移成 `zh-Hant`。
 - 以 DSH 的 `locale.addLanguage()` 和 `locale.register()` 註冊 `zh` 的繁體版本，涵蓋 DSH 官方字串及其他有使用 locale 字典的第三方插件。
-- 讀取目前執行期已註冊的簡中字典並即時轉換；不修改、不覆寫原本的字典。若其他插件已自行提供 `zh-TW`，本插件會尊重它。
+- 讀取目前執行期已註冊的簡中字典並即時轉換；不修改、不覆寫原本的字典。若其他插件已自行提供 `zh-Hant`，本插件會尊重它。
 - 對沒有走 locale 字典的文案（例如 Claude-style 面板自有文字）提供顯示層後備轉換，包含目前頁面上的舊訊息。轉換只作用於畫面文字、`aria-label`、`title`、`placeholder`、`alt` 等顯示字串；不碰輸入框、程式碼區塊、檔案內容或已儲存的訊息。
 - Host 端透過 `systemPrompt.section()` 加入回覆語言指示，要求之後的自然語言回覆使用繁體中文（台灣用語）；程式碼、命令、路徑、識別字和引文維持原文。
 
