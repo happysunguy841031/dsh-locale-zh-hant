@@ -4,7 +4,10 @@ DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 
 ## 安全
 
-**零依賴、零網路**：無 fetch／XHR／WebSocket、無安裝腳本、無遙測，不讀 API key。只在本機讀取 locale 字典與畫面文字；**不改檔案、程式碼或已儲存的訊息**。偏好存在 `localStorage`。可用 `node scripts/smoke.mjs` 驗證。
+- **零依賴、零網路**：無 fetch／XHR／WebSocket、無安裝腳本、無遙測，不讀 API key。
+- **只在本機處理**：只讀取 locale 字典與畫面文字；不改檔案、程式碼或已儲存的訊息。
+- **偏好只存 `localStorage`**。
+- **可用 `node scripts/smoke.mjs` 驗證**。
 
 ## 功能
 
