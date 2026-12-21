@@ -13,9 +13,14 @@ DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 
 ## 限制
 
-規則式轉換可能誤轉；不處理 closed shadow DOM。`locale.dicts` 為 DSH 內部結構，改版後缺字退回簡中。
+- 轉換採規則式字表，同音異義詞可能轉錯。
+- 只處理一般 DOM 與開放的 shadow DOM；封閉的 shadow root 內文字不會轉換。
+- 翻譯來自 DSH 目前註冊的簡中字典。DSH 改版若改變這個結構，缺漏的詞條會退回簡體中文。
+- 顯示層轉換只影響畫面，不會改寫原始檔或已儲存的訊息。
 
-MIT；字表授權見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+## 授權
+
+本插件程式碼採 MIT 授權。`src/s2t.json` 的簡繁字表出自 OpenCC 與 dsh-locale-zh-tw，來源與授權全文見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 安裝
 
