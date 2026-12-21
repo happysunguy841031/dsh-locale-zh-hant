@@ -28,7 +28,9 @@ DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 
 ## 授權
 
-本插件程式碼採 MIT 授權。`src/s2t.json` 的簡繁字表出自 OpenCC 與 dsh-locale-zh-tw，來源與授權全文見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 本插件程式碼採 MIT 授權。
+- `src/s2t.json` 的簡繁字表出自 OpenCC 與 dsh-locale-zh-tw。
+- 來源與授權全文見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 安裝
 
