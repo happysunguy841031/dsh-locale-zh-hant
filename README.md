@@ -17,7 +17,7 @@ DeepSeek Harness 的繁體中文語言外掛（測試於 DSH 0.3.0-rc.3）。
 ## 使用
 
 - 開啟 Settings（設定）→ General（通用設定）→ Language（語言）。
-- 選擇 **zh-Hant（繁體中文）**。
+- 選擇 **zh-Hant**（繁體中文）。
 
 ## 限制
 
